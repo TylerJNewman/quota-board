@@ -6,6 +6,10 @@ See which AI account has room left and which limit resets next. Quota Board is a
 
 The screenshot uses demo data. Your providers and account count come from your own Mac.
 
+## Download
+
+Get the [macOS app](https://github.com/TylerJNewman/quota-board/releases/latest/download/QuotaBoard-macOS.zip) for Apple silicon and Intel Macs running macOS 14 or later. Unzip it and put Quota Board in Applications. Set up CodexBar for live usage. The release is ad hoc signed and has no Apple notarization. If macOS blocks the download, use the source build below.
+
 ## Try it without an account
 
 Use a Mac with Swift 6 and the Xcode Command Line Tools. Run `xcode-select --install` first if needed.
@@ -38,7 +42,9 @@ Press **Esc** to close the demo. The demo runs from the build folder and skips t
 
 ## Skins
 
-Click **Skin** at the bottom right or press **S** in any view. The board starts in **Modern**, with colored bars on a dark background. **Corsa** gives single-allowance tiles an analog gauge. **Rams** uses a light face with a graduated scale and orange pointer. The numbers always show the percentage remaining. Press **1** to see the instruments in Tiles.
+Click **Skin** at the bottom right or press **S** in any view. The board starts in **Modern**, with colored bars on a dark background. **Corsa** gives single-allowance tiles an analog gauge. **Rams** uses a light face with a graduated scale and orange pointer. **Rams Black** keeps the scale on a matte black face with warm white markings and orange accents. The numbers always show the percentage remaining. Press **1** to see the instruments in Tiles.
+
+![Rams Black with fictional demo accounts](docs/rams-black.png)
 
 ## Where the numbers come from
 
@@ -69,7 +75,7 @@ For custom names, order, or multiple saved token accounts, create `~/.config/quo
 
 Quota Board launches a local process and displays its result in a nonpersistent WebKit view. It does not need its own API key, proxy, web server, or cloud account. CodexBar handles provider connections and authentication. Only provider names, display labels, and usage windows go to the view. Keep account configuration, personal screenshots, and raw CLI responses out of commits.
 
-Run `make test` from the checkout in a logged-in Mac desktop session. It compiles the app and shortcut, tests the parsers, and renders the demo in WebKit. The synthetic screenshot is written to `.build/demo.png`.
+Run `make test` from the checkout in a logged-in Mac desktop session. It compiles the app and shortcut, tests the parsers, and renders the demo in WebKit. The demo screenshots are written to `.build/demo.png` and `.build/rams-black.png`. Run `make package` to create the universal `.build/QuotaBoard-macOS.zip` using an SDK that supports both architectures.
 
 The build is locally signed. To update, quit the app, pull your changes, and run `make install`. A prior installation with the same bundle ID is moved to `~/Applications/Quota Board.app.previous`. Move that backup before installing another update. To uninstall, run `make unhotkey` if enabled and move the app to Trash. Your CodexBar configuration is independent.
 

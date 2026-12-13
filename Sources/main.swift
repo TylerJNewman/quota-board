@@ -40,7 +40,7 @@ final class Panel: NSWindow {
         panel.isReleasedWhenClosed = false
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
-        if let skin = UserDefaults.standard.string(forKey: "skin"), ["modern","corsa","rams"].contains(skin) {
+        if let skin = UserDefaults.standard.string(forKey: "skin"), ["modern","corsa","rams","rams-black"].contains(skin) {
             let script = WKUserScript(source: "window.initialSkin = '\(skin)'", injectionTime: .atDocumentStart, forMainFrameOnly: true)
             config.userContentController.addUserScript(script)
         }
@@ -74,7 +74,7 @@ final class Panel: NSWindow {
         switch message.body as? String {
         case "close": NSApp.terminate(nil)
         case "refresh": refresh()
-        case "modern", "corsa", "rams": UserDefaults.standard.set(message.body, forKey: "skin")
+        case "modern", "corsa", "rams", "rams-black": UserDefaults.standard.set(message.body, forKey: "skin")
         default: return
         }
     }

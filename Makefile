@@ -4,7 +4,9 @@ DEST := $(HOME)/Applications/Quota Board.app
 SWIFT := xcrun swiftc -swift-version 6 -O
 SOURCES := Sources/main.swift Sources/Quota.swift
 
-.PHONY: build install demo run test hotkey unhotkey
+RESOURCES := Resources/skins.css Resources/skins.js Resources/board.css Resources/board.js Resources/index.html
+
+.PHONY: build package install demo run test hotkey unhotkey
 
 build:
 	mkdir -p "$(APP)/Contents/MacOS" "$(APP)/Contents/Resources" .build/Board.iconset
@@ -12,8 +14,22 @@ build:
 	xcrun swift Sources/Icon.swift
 	iconutil -c icns .build/Board.iconset -o "$(APP)/Contents/Resources/Board.icns"
 	cp Info.plist "$(APP)/Contents/"
-	cp Resources/skins.css Resources/skins.js Resources/board.css Resources/board.js Resources/index.html "$(APP)/Contents/Resources/"
+	cp $(RESOURCES) "$(APP)/Contents/Resources/"
 	codesign --force --sign - "$(APP)"
+
+package: build
+	@set -eu; stage="$$(mktemp -d .build/release.XXXXXXXX)"; trap 'rm -rf "$$stage"' EXIT; app="$$stage/Quota Board.app"; \
+	mkdir -p "$$app/Contents/MacOS" "$$app/Contents/Resources"; \
+	cp Info.plist "$$app/Contents/"; \
+	cp LICENSE $(RESOURCES) "$(APP)/Contents/Resources/Board.icns" "$$app/Contents/Resources/"; \
+	for arch in arm64 x86_64; do \
+		$(SWIFT) -target "$$arch-apple-macosx14.0" -module-name QuotaBoard $(SOURCES) -o "$$stage/$$arch"; \
+	done; \
+	xcrun lipo -create "$$stage/arm64" "$$stage/x86_64" -output "$$app/Contents/MacOS/QuotaBoard"; \
+	codesign --force --sign - "$$app"; \
+	codesign --verify --strict --all-architectures "$$app"; \
+	ditto -c -k --norsrc --keepParent "$$app" "$$stage/QuotaBoard-macOS.zip"; \
+	mv "$$stage/QuotaBoard-macOS.zip" .build/QuotaBoard-macOS.zip
 
 install: build
 	@set -eu; dest="$(DEST)"; if [[ -e "$$dest" ]]; then \

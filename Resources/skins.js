@@ -1,10 +1,10 @@
-const skins=['modern','corsa','rams']
+const skins=['modern','corsa','rams','rams-black']
 const skinButton=document.getElementById('skin')
 const skinName=()=>document.documentElement.dataset.skin
 function changeSkin(name,save=true){
   if(!skins.includes(name))name='modern'
   document.documentElement.dataset.skin=name
-  skinButton.querySelector('b').textContent=name[0].toUpperCase()+name.slice(1)
+  skinButton.querySelector('b').textContent=name==='rams-black'?'Rams Black':name[0].toUpperCase()+name.slice(1)
   if(save)window.webkit?.messageHandlers?.action?.postMessage(name)
   if(typeof paint==='function')paint()
 }
