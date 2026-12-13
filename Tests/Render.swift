@@ -1,0 +1,38 @@
+import AppKit
+import WebKit
+
+extension Board {
+    func verify() async throws {
+        guard demo else { exit(1) }
+        try await Task.sleep(for: .milliseconds(300))
+        _ = try await view.evaluateJavaScript("""
+          if(document.querySelectorAll('article:not(.next)').length!==5 ||
+             document.querySelectorAll('time').length!==8 ||
+             document.querySelectorAll('.zero').length!==2 ||
+             !document.querySelector('.next').textContent.includes('Gemini 5-hour') ||
+             !$('status').textContent.includes('Demo') ||
+             !$('stage').textContent.includes('Reset time unavailable')) throw Error('Bad demo')
+          if($('stage').scrollHeight>$('stage').clientHeight+1)throw Error('Unexpected scroll')
+          if(countdown(60000,0)!=='Under 1m'||countdown(3600000,0)!=='1h') throw Error('Rounding')
+        """)
+        let image = try await view.takeSnapshot(configuration:nil)
+        let png = NSBitmapImageRep(data:image.tiffRepresentation!)!.representation(using:.png,properties:[:])!
+        try png.write(to: URL(fileURLWithPath:".build/demo.png"))
+        _ = try await view.evaluateJavaScript("""
+          document.dispatchEvent(new KeyboardEvent('keydown',{key:'2'}))
+          if(document.querySelectorAll('.comparison article').length!==5) throw Error('Compare')
+          document.querySelectorAll('nav button')[2].click()
+          if(document.querySelectorAll('.agenda .row').length!==10)throw Error('Resets')
+          select(0)
+          const row={provider:'<i>Test</i>',name:'A & B',windows:[{title:'Expired',used:100,reset:'2000-01-01'}]}
+          receive([row],'',false)
+          if(document.querySelector('i')||!$('stage').textContent.includes('Awaiting update'))throw Error('Escaping')
+          receive(Array(10).fill(row),'',false)
+          if(document.querySelectorAll('.tiles article').length!==11)throw Error('Many accounts')
+          receive([],'Setup needed',false)
+          if($('stage').textContent!=='Setup needed')throw Error('Missing CLI')
+        """)
+        print("Passed demo, layout, navigation, escaping and empty state checks")
+        exit(0)
+    }
+}

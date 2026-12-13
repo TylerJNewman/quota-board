@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+<title>Quota Board</title>
+<link rel="stylesheet" href="board.css">
+<body>
+<header>
+<h1>Quota remaining</h1>
+<div id="status" role="status">Checking accounts…</div>
+<button id="refresh" aria-label="Refresh quotas" title="Refresh (⌘R)"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></svg></button>
+<button id="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</header>
+<main id="stage"></main>
+<footer><span id="zone"></span><span>Esc to close</span></footer>
+<nav aria-label="Dashboard view">
+  <button aria-pressed="true">Tiles</button>
+  <button aria-pressed="false">Compare</button>
+  <button aria-pressed="false">Resets</button>
+</nav>
+<script src="board.js"></script>
+</body></html>
