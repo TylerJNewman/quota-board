@@ -28,12 +28,17 @@ Press **Esc** to close the demo. The demo runs from the build folder and skips t
 
 | Key | Action |
 | --- | --- |
+| S | Cycle skins. Your Mac remembers the last selection. |
 | 1 | Tiles with the nearest known reset highlighted |
 | 2 | Compare allowances by account |
 | 3 | Upcoming resets in chronological order |
 | Left or right arrow | Switch views |
 | Command–R | Refresh |
 | Escape or Command–Q | Quit the board. The optional shortcut can reopen it. |
+
+## Skins
+
+Click **Skin** at the bottom right or press **S** in any view. The board starts in **Modern**, with colored bars on a dark background. **Corsa** gives single-allowance tiles an analog gauge. **Rams** uses a light face with a graduated scale and orange pointer. The numbers always show the percentage remaining. Press **1** to see the instruments in Tiles.
 
 ## Where the numbers come from
 

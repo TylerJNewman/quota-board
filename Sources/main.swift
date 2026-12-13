@@ -40,6 +40,10 @@ final class Panel: NSWindow {
         panel.isReleasedWhenClosed = false
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
+        if let skin = UserDefaults.standard.string(forKey: "skin"), ["modern","corsa","rams"].contains(skin) {
+            let script = WKUserScript(source: "window.initialSkin = '\(skin)'", injectionTime: .atDocumentStart, forMainFrameOnly: true)
+            config.userContentController.addUserScript(script)
+        }
         config.userContentController.add(self, name: "action")
         view = WKWebView(frame: NSRect(origin: .zero, size: rect.size), configuration: config)
         view.underPageBackgroundColor = panel.backgroundColor
@@ -70,6 +74,7 @@ final class Panel: NSWindow {
         switch message.body as? String {
         case "close": NSApp.terminate(nil)
         case "refresh": refresh()
+        case "modern", "corsa", "rams": UserDefaults.standard.set(message.body, forKey: "skin")
         default: return
         }
     }

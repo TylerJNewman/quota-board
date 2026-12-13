@@ -12,7 +12,7 @@ build:
 	xcrun swift Sources/Icon.swift
 	iconutil -c icns .build/Board.iconset -o "$(APP)/Contents/Resources/Board.icns"
 	cp Info.plist "$(APP)/Contents/"
-	cp Resources/board.css Resources/board.js Resources/index.html "$(APP)/Contents/Resources/"
+	cp Resources/skins.css Resources/skins.js Resources/board.css Resources/board.js Resources/index.html "$(APP)/Contents/Resources/"
 	codesign --force --sign - "$(APP)"
 
 install: build

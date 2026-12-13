@@ -19,7 +19,19 @@ extension Board {
         let png = NSBitmapImageRep(data:image.tiffRepresentation!)!.representation(using:.png,properties:[:])!
         try png.write(to: URL(fileURLWithPath:".build/demo.png"))
         _ = try await view.evaluateJavaScript("""
+          const readings=()=>[...document.querySelectorAll('strong,time')].map(el=>el.textContent).join('|')
+          const values=readings()
+          changeSkin('modern',false)
+          document.dispatchEvent(new KeyboardEvent('keydown',{key:'s'}))
+          if(skinName()!=='corsa'||document.querySelectorAll('.dial').length!==3||readings()!==values)throw Error('Dial')
+          if($('stage').scrollHeight>$('stage').clientHeight+1)throw Error('Dial overflow')
+          $('skin').click()
+          if(skinName()!=='rams'||document.querySelector('.dial')||readings()!==values)throw Error('Scale')
+          if($('stage').scrollHeight>$('stage').clientHeight+1)throw Error('Scale overflow')
           document.dispatchEvent(new KeyboardEvent('keydown',{key:'2'}))
+          if(skinName()!=='rams')throw Error('View changed skin')
+          $('skin').click()
+          if(skinName()!=='modern'||current!==1)throw Error('Skin changed view')
           if(document.querySelectorAll('.comparison article').length!==5) throw Error('Compare')
           document.querySelectorAll('nav button')[2].click()
           if(document.querySelectorAll('.agenda .row').length!==10)throw Error('Resets')
@@ -32,7 +44,7 @@ extension Board {
           receive([],'Setup needed',false)
           if($('stage').textContent!=='Setup needed')throw Error('Missing CLI')
         """)
-        print("Passed demo, layout, navigation, escaping and empty state checks")
+        print("Passed demo, skins, layout, navigation, escaping and empty state checks")
         exit(0)
     }
 }

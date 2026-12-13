@@ -79,7 +79,7 @@ const unavailable = '<div class="error">Quota unavailable</div>'
 function tile(a,i,now){
   const list=reports?.[i]
   const body=!list?'Checking…':!list.length?unavailable:list.map(w=>
-    '<section><div class="line"><b>'+w.title+'</b>'+pct(w)+'</div>'+bar(w)+
+    '<section><div class="line"><b>'+w.title+'</b>'+pct(w)+'</div>'+(list.length===1 && skinName()==='corsa'?dial(w.left):bar(w))+
     resetLine(w.time,now)+'</section>').join('')
   return '<article>'+label(a)+'<div class="meters n'+list?.length+'">'+body+'</div></article>'
 }
