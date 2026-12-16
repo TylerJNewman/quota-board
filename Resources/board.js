@@ -123,9 +123,17 @@ function needle(w,len,half,color){
   if(!w)return ''
   return '<path fill="'+color+'" stroke="#0008" stroke-width="1" transform="rotate('+((w.left-50)*2.1).toFixed(1)+')" d="M-1.2 -'+len+'H1.2L'+half+' 10H-'+half+'Z"/>'
 }
-function pods(list,now){
+function pairs(list){
   const groups=new Map()
-  list.forEach(w=>{const g=groups.get(family(w))??{};g[isShort(w)?'short':'week']=w;groups.set(family(w),g)})
+  for(const w of list){
+    const kind=isShort(w)?'short':/weekly\s*$/i.test(w.title)?'week':null
+    const g=groups.get(family(w))??{}
+    if(!kind||g[kind])return null
+    g[kind]=w;groups.set(family(w),g)
+  }
+  return groups
+}
+function pods(groups,now){
   return [...groups].map(([name,g])=>{
     const bind=[g.week,g.short].filter(Boolean).sort((a,b)=>a.left-b.left)[0]
     const which=bind===g.short?'5h':'Weekly'
@@ -137,12 +145,13 @@ function pods(list,now){
     return '<div class="pod">'+gauge+
       '<div class="pod-head"><b class="pod-name">'+(name||which)+'</b>'+pct(bind)+'</div>'+
       '<div class="legend">'+legend(g.week,'Weekly',WEEK)+legend(g.short,'5h',SHORT)+'</div>'+
-      '<div class="stamp pod-reset"><span>'+(bind.time>now?which+' resets in '+countdown(bind.time,now):which+' awaiting update')+'</span>'+(bind.time>now?'<time>'+when(bind.time,now)+'</time>':'')+'</div></div>'
+      '<div class="stamp pod-reset"><span>'+(bind.time>now?which+' resets in '+countdown(bind.time,now):which+' · '+when(bind.time,now))+'</span>'+(bind.time>now?'<time>'+when(bind.time,now)+'</time>':'')+'</div></div>'
   }).join('')
 }
 function tile(a,i,now){
   const list=reports?.[i]
-  if(list?.length>1)return '<article'+staleClass(list,now)+'>'+label(a)+'<div class="slot">'+staleNote(list,now)+'</div><div class="meters pods">'+pods(list,now)+'</div></article>'
+  const groups=list?.length>1&&pairs(list)
+  if(groups)return '<article'+staleClass(list,now)+'>'+label(a)+'<div class="slot">'+staleNote(list,now)+'</div><div class="meters pods">'+pods(groups,now)+'</div></article>'
   const body=!list?'Checking…':!list.length?unavailable:list.map(w=>
     '<section><div class="line"><b>'+w.title+'</b>'+pct(w)+'</div>'+(list.length===1 && skinName()==='corsa'?dial(w.left):bar(w))+
     resetLine(w.time,now)+'</section>').join('')
