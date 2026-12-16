@@ -16,7 +16,7 @@
 [data-skin=corsa] h2 span{color:var(--dim);font-weight:500;letter-spacing:0}
 [data-skin=corsa] .n1 section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1vh 6px}
 [data-skin=corsa] .n1 .line{display:contents}
-.dial{grid-column:1/-1;grid-row:1;justify-self:center;width:100%;height:clamp(110px,17.5vh,295px);color:var(--accent);stroke-linecap:butt}
+.dial{grid-column:1/-1;grid-row:1;justify-self:center;width:100%;height:clamp(90px,14vh,230px);color:var(--accent);stroke-linecap:butt}
 .dial text{fill:currentColor;stroke:none;text-anchor:middle;font:600 16px "Avenir Next Condensed",sans-serif}
 [data-skin=corsa] .n1 strong{font-size:clamp(34px,5.4vh,77px);text-align:right}
 [data-skin=corsa] .n1 .stamp{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:1.1vh}
