@@ -15,6 +15,14 @@
 [data-skin=corsa] h1{font-style:italic}
 [data-skin=corsa] h2 span{color:var(--dim);font-weight:500;letter-spacing:0}
 [data-skin=corsa] .n1 section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1vh 6px}
+[data-skin=corsa] .n1 .dial{height:clamp(90px,18.5vh,230px)}
+[data-skin=corsa] .mark.mono{filter:brightness(0) invert(.8) sepia(.3)}
+[data-skin=corsa] nav button[aria-pressed=true]{background:var(--accent);color:#1b1208;font-weight:650}
+.dial .well{stroke:#0e0e0f;stroke-width:31}
+.dial .rim{stroke:#ffffff17;stroke-width:1.5}
+.dial .reserve{stroke:#ff5426;stroke-width:3;opacity:.7}
+.is-stale .dial .reserve{stroke:var(--week);opacity:.45}
+.is-stale .dial g{opacity:.55;stroke-dasharray:3 2}
 [data-skin=corsa] .n1 .line{display:contents}
 .dial{grid-column:1/-1;grid-row:1;justify-self:center;width:100%;height:clamp(90px,14vh,230px);color:var(--accent);stroke-linecap:butt}
 .dial text{fill:currentColor;stroke:none;text-anchor:middle;font:600 16px "Avenir Next Condensed",sans-serif}
@@ -24,17 +32,16 @@
 [data-skin=corsa] .track div{background:var(--accent)!important}
 [data-skin=corsa] .next{--gold:var(--accent);background:#1e1a17;border-color:#684429}
 [data-skin=corsa] .next .identity::after{background:repeating-linear-gradient(-62deg,transparent 0 4px,#ff8436 4px 7px)}
-[data-skin=corsa] .zero{color:#ff7558}
 [data-skin=corsa] .reset span{color:var(--ink)}
 [data-skin=rams]{
   color-scheme:light;--ink:#222422;--dim:#585b57;--surface:#f5f5ef;--rule:#c7c9c2;--accent:#b6360d;
   --case:#dedfd9;--edge:white;--rail:#d4d6ce;--fill:#343733;--major:#777b73;--minor:#959990;--cursor:#ee4a12;
-  --clock:#efefe8;--vent:#555951;--deck:#eaeae5;--hover:#fff
+  --clock:#efefe8;--vent:#555951;--deck:#eaeae5;--hover:#fff;--week:var(--cursor);--short:var(--ink);--groove:#c3c5bd
 }
 [data-skin=rams-black]{
   color-scheme:dark;--ink:#f3f1e8;--dim:#b2b2ab;--surface:#1c1d1c;--rule:#383936;--accent:#ff783c;
   --case:#0e0f0e;--edge:#ffffff0a;--rail:#484a46;--fill:#e1e1d8;--major:#cacac1;--minor:#81827b;--cursor:#ff681d;
-  --clock:#21221f;--vent:#080907;--deck:#292a28;--hover:#343632
+  --clock:#21221f;--vent:#080907;--deck:#292a28;--hover:#343632;--week:var(--cursor);--groove:#0a0b0a
 }
 [data-skin|=rams] body{background:var(--case)}
 [data-skin|=rams] article{border-radius:6px;box-shadow:inset 0 1px var(--edge),0 2px 3px #141a100d}
@@ -49,17 +56,17 @@
 }
 [data-skin|=rams] .track{background:var(--rail);border-radius:1px}
 [data-skin|=rams] .track div{background:var(--fill)!important}
-[data-skin|=rams] .n1 .track{
-  mask:none;overflow:visible;border-bottom:5px solid var(--rail);border-right:1.5px solid var(--major);
-  background:repeating-linear-gradient(90deg,var(--major) 0 1.5px,transparent 1.5px 10%) left bottom/100% 100% no-repeat,
-             repeating-linear-gradient(90deg,var(--minor) 0 1px,transparent 1px 2%) left bottom/100% 45% no-repeat
-}
-[data-skin|=rams] .n1 .track div{position:relative;background:none!important;border-bottom:5px solid var(--ink);box-sizing:content-box}
-[data-skin|=rams] .n1 .track div::after{content:"";position:absolute;right:-2px;top:-6px;bottom:-6px;width:4px;background:var(--cursor)}
+[data-skin|=rams] .n1 section{flex:1;display:flex;flex-direction:column;justify-content:center}
+[data-skin|=rams] .n1 .ruler{height:clamp(64px,13vh,160px)}
+[data-skin|=rams] .n1 strong{font-size:clamp(36px,min(4.6vh,4vw),64px)}
+[data-skin|=rams] .n1 small{font-size:.58em;margin-left:2px}
+[data-skin|=rams] .n1 .line{flex-direction:row;align-items:baseline;justify-content:space-between;margin-top:1.6vh}
+[data-skin|=rams] .n1 .stamp{border-top:1px solid var(--rule);margin-top:1.4vh;padding-top:1.3vh}
 [data-skin|=rams] .next{--gold:var(--accent);background:var(--clock);border-color:var(--rule)}
 [data-skin|=rams] .next .identity::after{width:21%;height:36px;background:radial-gradient(circle,var(--vent) 1.5px,transparent 1.8px) right center/9px 9px}
 [data-skin=rams-black] .next .identity::after{filter:drop-shadow(0 1px #ffffff21)}
-[data-skin|=rams] .zero,[data-skin|=rams] .error{color:var(--accent)}
+[data-skin|=rams] .error{color:var(--accent)}
+[data-skin=rams-black] .next{background:#161210;border-color:#ff550059}
 [data-skin|=rams] nav{background:var(--deck);box-shadow:0 2px 4px #2024201c,inset 0 0 0 1px #0002}
 [data-skin|=rams] nav button{color:var(--dim)}
 [data-skin|=rams] nav button[aria-pressed=true]{background:var(--ink);color:var(--surface)}

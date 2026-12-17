@@ -25,9 +25,13 @@ const scale=Array.from({length:51},(_,i)=>{
   const radians=angle*Math.PI/180
   return tick+'<text x="'+104*Math.sin(radians)+'" y="'+(5-104*Math.cos(radians))+'">'+i*2+'</text>'
 }).join('')
+const arc=(r,from,to)=>{
+  const p=v=>{const a=(v-50)*2.1*Math.PI/180;return (Math.sin(a)*r).toFixed(1)+' '+(-Math.cos(a)*r).toFixed(1)}
+  return 'M'+p(from)+'A'+r+' '+r+' 0 '+((to-from)*2.1>180?1:0)+' 1 '+p(to)
+}
+const dialBack='<path class="rim" d="'+arc(92.5,-1.8,101.8)+'"/><path class="well" d="'+arc(76,-1.5,101.5)+'"/><path class="reserve" d="'+arc(89,0,20)+'"/>'
+const hub='<circle r="7.5" fill="#1a1a1d" stroke="#3e3e42" stroke-width="1"/><circle r="2.5" fill="#76767b" stroke="none"/>'
 function dial(left){
-  const angle=(left-50)*2.1
-  return '<svg class="dial" aria-hidden="true" viewBox="-124 -117 248 157"><g>'+scale+'</g>'+
-    '<path fill="#ff5426" stroke="none" transform="rotate('+angle+')" d="M-1.3 -84H1.3L4 10H-4Z"/>'+
-    '<circle r="11" fill="#141416" stroke="#080809" stroke-width="3"/><circle r="8" fill="#272729" stroke="#444446" stroke-width="1"/></svg>'
+  return '<svg class="dial" aria-hidden="true" viewBox="-124 -117 248 157">'+dialBack+'<g>'+scale+'</g>'+
+    needle({left},84,'week')+hub+'</svg>'
 }

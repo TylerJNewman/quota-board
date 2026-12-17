@@ -8,7 +8,7 @@ extension Board {
         _ = try await view.evaluateJavaScript("""
           if(document.querySelectorAll('article:not(.next)').length!==5 ||
              document.querySelectorAll('time').length!==7 ||
-             document.querySelectorAll('.zero').length!==4 ||
+             document.querySelectorAll('.zero').length!==2 ||
              document.querySelectorAll('.pod').length!==4 ||
              !document.querySelector('.next').textContent.includes('Gemini weekly') ||
              !document.querySelector('.next .blocked') ||
@@ -35,7 +35,7 @@ extension Board {
           document.dispatchEvent(new KeyboardEvent('keydown',{key:'s'}))
           if(skinName()!=='rams-black'||!$('skin').textContent.includes('Rams Black')||readings()!==values)throw Error('Rams Black')
           if(tileSizes()!==lightSizes||getComputedStyle(document.documentElement).colorScheme!=='dark')throw Error('Dark layout')
-          if(getComputedStyle(document.querySelector('.n1 .track div'),'::after').content==='none')throw Error('Missing pointer')
+          if(getComputedStyle(document.querySelector('.n1 .ruler .cur.week'),'::before').content==='none')throw Error('Missing pointer')
         """)
         let dark = try await view.takeSnapshot(configuration:nil)
         let darkPNG = NSBitmapImageRep(data:dark.tiffRepresentation!)!.representation(using:.png,properties:[:])!
