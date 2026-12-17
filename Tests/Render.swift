@@ -8,7 +8,7 @@ extension Board {
         _ = try await view.evaluateJavaScript("""
           if(document.querySelectorAll('article:not(.next)').length!==5 ||
              document.querySelectorAll('time').length!==7 ||
-             document.querySelectorAll('.zero').length!==4 ||
+             document.querySelectorAll('.zero').length!==2 ||
              document.querySelectorAll('.pod').length!==4 ||
              !document.querySelector('.next').textContent.includes('Gemini weekly') ||
              !document.querySelector('.next .blocked') ||
@@ -35,7 +35,7 @@ extension Board {
           document.dispatchEvent(new KeyboardEvent('keydown',{key:'s'}))
           if(skinName()!=='rams-black'||!$('skin').textContent.includes('Rams Black')||readings()!==values)throw Error('Rams Black')
           if(tileSizes()!==lightSizes||getComputedStyle(document.documentElement).colorScheme!=='dark')throw Error('Dark layout')
-          if(getComputedStyle(document.querySelector('.n1 .track div'),'::after').content==='none')throw Error('Missing pointer')
+          if(getComputedStyle(document.querySelector('.n1 .ruler .cur.week'),'::before').content==='none')throw Error('Missing pointer')
         """)
         let dark = try await view.takeSnapshot(configuration:nil)
         let darkPNG = NSBitmapImageRep(data:dark.tiffRepresentation!)!.representation(using:.png,properties:[:])!
@@ -69,6 +69,11 @@ extension Board {
           if(document.querySelector('.pod')||!$('stage').textContent.includes('90%')||!$('stage').textContent.includes('80%'))throw Error('Colliding windows')
           receive([{provider:'Antigravity',name:'Gap',windows:[{title:'Gemini weekly',used:90,reset:''},{title:'Gemini 5-hour',used:50,reset:''}]}],'',false)
           if(!document.querySelector('.pod')||!$('stage').textContent.includes('Reset time unavailable'))throw Error('Missing reset')
+          const later=new Date(Date.now()+3*864e5).toISOString()
+          receive([{provider:'Codex',name:'Edge',windows:[{title:'Weekly',used:0.4,reset:later}]},{provider:'Claude',name:'Over',windows:[{title:'Weekly',used:103,reset:later}]}],'',false)
+          if($('stage').textContent.includes('100%')||!$('stage').textContent.includes('99%'))throw Error('Rounded to full')
+          if([...document.querySelectorAll('[style*="-"]')].some(el=>/(left|width): *-/.test(el.getAttribute('style'))))throw Error('Out of range')
+          if(!/unlocks [A-Z][a-z]{2}  ?[0-9]/.test(document.querySelector('.next').textContent))throw Error('Unlock date')
           lastSeen.clear()
           receive([],'Setup needed',false)
           if($('stage').textContent!=='Setup needed')throw Error('Missing CLI')
