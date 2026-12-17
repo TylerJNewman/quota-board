@@ -33,7 +33,7 @@ function receive(data,message,demo){
     const key=row.provider+'|'+row.name
     const fresh=row.windows.map(w=>({
       ...accounts[i], rawProvider:row.provider, rawName:row.name, title:safe(w.title),
-      at:Number.isFinite(w.at)?w.at:now, left:Math.round((100-w.used)*100)/100, time:Date.parse(w.reset)
+      at:Number.isFinite(w.at)?w.at:now, left:Math.min(100,Math.max(0,Math.round((100-w.used)*100)/100)), time:Date.parse(w.reset)
     }))
     if(fresh.length&&!demo)lastSeen.set(key,fresh)
     return fresh.length?fresh:(lastSeen.get(key)??[]).map(w=>({...w,...accounts[i]}))
@@ -84,7 +84,7 @@ function resetLine(t,now){
   const text=duration==='Under 1m'?'Resets in under 1m':'Resets in '+duration
   return '<div class="stamp reset"><span>'+text+'</span><time datetime="'+new Date(t).toISOString()+'">'+when(t,now)+'</time></div>'
 }
-const fmt=v=>v>=.95?Math.round(v):v>0?Math.max(.1,v).toFixed(1):0
+const fmt=v=>v>=.95?Math.min(Math.round(v),v<100?99:100):v>0?Math.max(.1,v).toFixed(1):0
 function pct(w){
   return '<strong class="'+(w.left<=5?'zero':'')+'">'+fmt(w.left)+'<small>%</small></strong>'
 }
@@ -169,7 +169,7 @@ function nextTile(now){
   const next=soon.find(w=>w.left<=5)??soon[0]
   const icon='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>'
   const details=next?
-    '<div class="duration">'+countdown(next.time,now)+'</div><b>'+next.provider+(next.name?' · '+next.name:'')+'</b><div class="stamp">'+next.title+'</div><div class="deadline">'+when(next.time,now)+'</div>'+(next.left<=5?'<div class="stamp blocked">'+(family(next)||next.provider)+' exhausted · unlocks at '+clock.format(next.time)+'</div>':''):
+    '<div class="duration">'+countdown(next.time,now)+'</div><b>'+next.provider+(next.name?' · '+next.name:'')+'</b><div class="stamp">'+next.title+'</div><div class="deadline">'+when(next.time,now)+'</div>'+(next.left<=5?'<div class="stamp blocked">'+(family(next)||next.provider)+' exhausted · unlocks '+when(next.time,now)+'</div>':''):
     reports?'No upcoming times reported':'Checking…'
   return '<article class="next"><div class="identity">'+icon+'<h2>Next reset</h2></div><div class="focus">'+details+'</div></article>'
 }
