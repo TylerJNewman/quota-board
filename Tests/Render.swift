@@ -73,7 +73,21 @@ extension Board {
           receive([{provider:'Codex',name:'Edge',windows:[{title:'Weekly',used:0.4,reset:later}]},{provider:'Claude',name:'Over',windows:[{title:'Weekly',used:103,reset:later}]}],'',false)
           if($('stage').textContent.includes('100%')||!$('stage').textContent.includes('99%'))throw Error('Rounded to full')
           if([...document.querySelectorAll('[style*="-"]')].some(el=>/(left|width): *-/.test(el.getAttribute('style'))))throw Error('Out of range')
-          if(!/unlocks [A-Z][a-z]{2}  ?[0-9]/.test(document.querySelector('.next').textContent))throw Error('Unlock date')
+          const tileOf=()=>document.querySelector('.next')
+          if(!/[A-Z][a-z]{2} [0-9]/.test(tileOf().querySelector('.deadline').textContent)||!tileOf().textContent.includes('Next unlock')||!tileOf().querySelector('.blocked'))throw Error('Unlock date')
+          for(const [count,columns] of [[3,3],[4,2],[5,1],[6,3]]){
+            lastSeen.clear()
+            receive(Array.from({length:count},(_,i)=>({provider:'Codex',name:'Account '+(i+1),windows:[
+              {title:'Weekly',used:40,reset:new Date(Date.now()+(i+2)*864e5).toISOString()},
+              {title:'5-hour',used:0,reset:new Date(Date.now()+36e5).toISOString()}]})),'',false)
+            const tiles=[...document.querySelectorAll('.tiles article')],next=tileOf(),later=next.querySelector('.later')
+            const right=Math.max(...tiles.map(t=>t.getBoundingClientRect().right))
+            if(next.getBoundingClientRect().right<right-1)throw Error('Next tile leaves a gap at '+count)
+            if(Math.round(next.offsetWidth/tiles[0].offsetWidth)!==columns)throw Error('Next tile width at '+count)
+            if((columns>1)!==Boolean(later?.offsetWidth))throw Error('Later list at '+count)
+            if(later&&later.textContent.includes('5-hour'))throw Error('Unused 5-hour reset listed')
+            if(next.scrollHeight>next.clientHeight+1)throw Error('Next tile overflow at '+count)
+          }
           lastSeen.clear()
           receive([],'Setup needed',false)
           if($('stage').textContent!=='Setup needed')throw Error('Missing CLI')
