@@ -33,7 +33,7 @@ Press **Esc** to close the demo. The demo runs from the build folder and skips t
 | Key | Action |
 | --- | --- |
 | S | Cycle skins. Your Mac remembers the last selection. |
-| 1 | Tiles with the nearest known reset highlighted |
+| 1 | Tiles, with the next used-up limit to unlock, or else the nearest reset, highlighted |
 | 2 | Compare allowances by account |
 | 3 | Upcoming resets in chronological order |
 | Left or right arrow | Switch views |
