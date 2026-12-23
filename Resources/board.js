@@ -169,9 +169,13 @@ function nextTile(now){
   const next=soon.find(w=>w.left<=5)??soon[0]
   const icon='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>'
   const details=next?
-    '<div class="duration">'+countdown(next.time,now)+'</div><b>'+next.provider+(next.name?' · '+next.name:'')+'</b><div class="stamp">'+next.title+'</div><div class="deadline">'+when(next.time,now)+'</div>'+(next.left<=5?'<div class="stamp blocked">'+(family(next)||next.provider)+' exhausted · unlocks '+when(next.time,now)+'</div>':''):
+    '<div class="duration">'+countdown(next.time,now)+'</div><b>'+next.provider+(next.name?' · '+next.name:'')+'</b><div class="stamp">'+next.title+'</div><div class="deadline">'+when(next.time,now)+'</div>'+(next.left<=5?'<div class="stamp blocked">'+(family(next)||next.provider)+' exhausted</div>':''):
     reports?'No upcoming times reported':'Checking…'
-  return '<article class="next"><div class="identity">'+icon+'<h2>Next reset</h2></div><div class="focus">'+details+'</div></article>'
+  const wide=3-accounts.length%3, medium=2-accounts.length%2
+  const later=Math.max(wide,medium)>1?soon.filter(w=>w!==next&&(!isShort(w)||w.left<=5)).slice(0,4):[]
+  const queue=later.length?'<div class="later"><h3>Also coming up</h3><ul>'+later.map(w=>
+    '<li><b>'+countdown(w.time,now)+'</b><span>'+w.provider+(w.name?' · '+w.name:'')+'<small>'+w.title+'</small></span>'+pct(w)+'</li>').join('')+'</ul></div>':''
+  return '<article class="next"'+(later.length?' style="--wide:'+wide+';--medium:'+medium+'"':'')+'><div class="identity">'+icon+'<h2>'+(next?.left<=5?'Next unlock':'Next reset')+'</h2></div><div class="next-body"><div class="focus">'+details+'</div>'+queue+'</div></article>'
 }
 function tiles(now){
   return '<div class="tiles '+(accounts.length<=2?'few':accounts.length>5?'many':'')+'">'+accounts.map((a,i)=>tile(a,i,now)).join('')+nextTile(now)+'</div>'
